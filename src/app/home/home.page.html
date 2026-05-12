@@ -1,20 +1,79 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-title>
-      Blank
+      InstaChat
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div *ngIf="photos.length === 0" class="empty-state">
+
+    <p>No hay fotos guardadas 📸</p>
+
   </div>
+
+  <ion-card *ngFor="let photo of photos" class="photo-card">
+
+    <div class="image-container">
+
+      <img
+        [src]="photo.image"
+        class="photo-img"
+      />
+
+    </div>
+
+    <ion-card-content>
+
+      <h2>{{ photo.caption }}</h2>
+
+      <p>{{ photo.date }}</p>
+
+      <div class="photo-actions">
+
+        <ion-button
+          fill="clear"
+          (click)="toggleFavorite(photo.id)"
+        >
+
+          <ion-icon
+            [name]="photo.favorite ? 'star' : 'star-outline'"
+            [class.favorite-icon]="photo.favorite">
+          </ion-icon>
+
+        </ion-button>
+
+        <ion-button
+          fill="clear"
+          (click)="editCaption(photo)"
+        >
+          <ion-icon name="create-outline"></ion-icon>
+        </ion-button>
+
+        <ion-button
+          fill="clear"
+          color="danger"
+          (click)="confirmDelete(photo.id)"
+        >
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-button>
+
+      </div>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+
+    <ion-fab-button (click)="takePicture()">
+
+      <ion-icon name="camera"></ion-icon>
+
+    </ion-fab-button>
+
+  </ion-fab>
+
 </ion-content>
